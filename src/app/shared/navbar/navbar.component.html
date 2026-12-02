@@ -1,0 +1,31 @@
+<nav class="navbar" [class.scrolled]="scrolled()">
+  <div class="container navbar__inner">
+    <a class="navbar__brand" routerLink="/" (click)="close()">
+      <span class="navbar__initials">NB</span>
+      <span class="navbar__name">Nandini Bhardwaj</span>
+    </a>
+
+    <button
+      class="navbar__hamburger"
+      [class.open]="menuOpen()"
+      (click)="toggle()"
+      aria-label="Toggle navigation"
+      [attr.aria-expanded]="menuOpen()">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="navbar__links" [class.open]="menuOpen()">
+      @for (item of navItems; track item.path) {
+        <li>
+          <a
+            [routerLink]="item.path"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+            (click)="close()">
+            {{ item.label }}
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</nav>

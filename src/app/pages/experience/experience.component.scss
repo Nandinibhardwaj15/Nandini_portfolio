@@ -1,0 +1,133 @@
+.timeline {
+  position: relative;
+  padding-left: 2.5rem;
+
+  /* Vertical line */
+  &::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--clr-primary), var(--clr-accent));
+    border-radius: 2px;
+  }
+
+  &__item {
+    position: relative;
+    margin-bottom: 2.5rem;
+
+    &:last-child { margin-bottom: 0; }
+  }
+
+  &__marker {
+    position: absolute;
+    left: -2.5rem;
+    top: 1.5rem;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--clr-primary);
+    border: 3px solid var(--clr-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 2px var(--clr-primary);
+  }
+
+  &__number {
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+  }
+
+  &__card {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-md);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow var(--transition), transform var(--transition);
+
+    &:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateX(3px);
+    }
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+
+  &__role {
+    font-size: 1.1rem;
+    color: var(--clr-primary-dark);
+    margin-bottom: 0.25rem;
+  }
+
+  &__company {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--clr-text);
+  }
+
+  &__location {
+    color: var(--clr-text-muted);
+    font-weight: 400;
+  }
+
+  &__period {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--clr-primary);
+    background: var(--clr-bg-alt);
+    padding: 0.3rem 0.75rem;
+    border-radius: 100px;
+    white-space: nowrap;
+    border: 1px solid var(--clr-border);
+    flex-shrink: 0;
+  }
+
+  &__highlights {
+    list-style: none;
+    margin-bottom: 1.25rem;
+
+    li {
+      position: relative;
+      padding-left: 1.25rem;
+      color: var(--clr-text-muted);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      margin-bottom: 0.4rem;
+
+      &::before {
+        content: '→';
+        position: absolute;
+        left: 0;
+        color: var(--clr-accent);
+        font-size: 0.8rem;
+        top: 0.05em;
+      }
+    }
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .timeline {
+    padding-left: 2rem;
+
+    &__header { flex-direction: column; align-items: flex-start; }
+  }
+}

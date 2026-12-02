@@ -1,0 +1,100 @@
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.75rem;
+}
+
+.skill-card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition), transform var(--transition);
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+  }
+
+  &--primary { border-top: 4px solid var(--clr-primary); }
+  &--accent  { border-top: 4px solid var(--clr-accent); }
+  &--teal    { border-top: 4px solid var(--clr-primary-light); }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  &__icon { font-size: 1.5rem; }
+
+  &__title {
+    font-size: 1rem;
+    color: var(--clr-primary-dark);
+  }
+
+  &__desc {
+    font-size: 0.875rem;
+    color: var(--clr-text-muted);
+    margin-bottom: 1.25rem;
+    line-height: 1.6;
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}
+
+.skill-tag {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all var(--transition);
+  cursor: default;
+
+  &--primary {
+    background: rgba(13, 92, 115, 0.08);
+    color: var(--clr-primary);
+    border: 1px solid rgba(13, 92, 115, 0.2);
+
+    &:hover {
+      background: var(--clr-primary);
+      color: #fff;
+      border-color: var(--clr-primary);
+    }
+  }
+
+  &--accent {
+    background: rgba(200, 150, 62, 0.1);
+    color: #9a6e1a;
+    border: 1px solid rgba(200, 150, 62, 0.25);
+
+    &:hover {
+      background: var(--clr-accent);
+      color: #fff;
+      border-color: var(--clr-accent);
+    }
+  }
+
+  &--teal {
+    background: rgba(26, 122, 154, 0.08);
+    color: var(--clr-primary-light);
+    border: 1px solid rgba(26, 122, 154, 0.2);
+
+    &:hover {
+      background: var(--clr-primary-light);
+      color: #fff;
+      border-color: var(--clr-primary-light);
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .skills__grid { grid-template-columns: 1fr; }
+}

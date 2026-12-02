@@ -1,0 +1,68 @@
+<div class="section">
+  <div class="container">
+    <h2 class="section-title">About Me</h2>
+    <p class="section-subtitle">Education, objective &amp; achievements</p>
+
+    <div class="about__grid">
+      <!-- Objective card -->
+      <div class="about__card about__card--objective">
+        <h3 class="about__card-title">Objective</h3>
+        <p>
+          To secure a position where I can apply my knowledge of production and industrial
+          engineering principles to contribute effectively to organisational objectives,
+          while enhancing my technical and professional skills.
+        </p>
+      </div>
+
+      <!-- Achievement card -->
+      <div class="about__card about__card--achievement">
+        <h3 class="about__card-title">Achievement</h3>
+        <div class="achievement">
+          <span class="achievement__icon">&#127942;</span>
+          <div>
+            <strong>Merit Scholarship</strong>
+            <p>G.B. Pant University of Agriculture &amp; Technology &mdash; 2023–24</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- University card -->
+      <div class="about__card about__card--university">
+        <h3 class="about__card-title">Institution</h3>
+        <p class="about__uni-name">G.B. Pant University of Agriculture &amp; Technology</p>
+        <p class="about__uni-detail">Pantnagar, Uttarakhand</p>
+        <p class="about__uni-degree">B.Tech &mdash; Industrial &amp; Production Engineering</p>
+        <span class="about__batch-badge">Batch of 2027</span>
+      </div>
+    </div>
+
+    <!-- Education table -->
+    <div class="edu-section">
+      <h3 class="edu-section__heading">Education Record</h3>
+      <div class="edu-table-wrapper">
+        <table class="edu-table">
+          <thead>
+            <tr>
+              <th>Examination</th>
+              <th>University / Board</th>
+              <th>Year</th>
+              <th>Marks / CGPA</th>
+              <th>Division</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of education; track row.exam) {
+              <tr>
+                <td>{{ row.exam }}</td>
+                <td>{{ row.university }}</td>
+                <td>{{ row.year }}</td>
+                <td><strong>{{ row.marks }}</strong></td>
+                <td><span class="edu-badge">{{ row.division }}</span></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

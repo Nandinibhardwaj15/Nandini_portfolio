@@ -1,0 +1,23 @@
+<div class="section">
+  <div class="container">
+    <h2 class="section-title">Skills</h2>
+    <p class="section-subtitle">Technical proficiencies across three domains</p>
+
+    <div class="skills__grid">
+      @for (group of groups; track group.title) {
+        <div class="skill-card skill-card--{{ group.accent }}">
+          <div class="skill-card__header">
+            <span class="skill-card__icon" aria-hidden="true">{{ group.icon }}</span>
+            <h3 class="skill-card__title">{{ group.title }}</h3>
+          </div>
+          <p class="skill-card__desc">{{ group.description }}</p>
+          <div class="skill-card__tags">
+            @for (item of group.items; track item) {
+              <span class="skill-tag skill-tag--{{ group.accent }}">{{ item }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>
